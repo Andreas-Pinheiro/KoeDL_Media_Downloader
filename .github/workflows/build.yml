@@ -35,7 +35,7 @@ jobs:
         run: python build/build.py --check
 
       - name: Versao da tag confere com o manifest
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-android')
         shell: pwsh
         run: |
           $manifest = python build/build.py --version
@@ -89,7 +89,7 @@ jobs:
             dist/SHA256SUMS.txt
 
       - name: Publica os artefatos na release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-android')
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
