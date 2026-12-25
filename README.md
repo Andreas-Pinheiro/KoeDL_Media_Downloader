@@ -126,7 +126,7 @@ python build/build.py          # rewrites KoeDL.bat and Media-Downloader.bat
 python build/build.py --check  # fails if the committed .bat does not match src/
 ```
 
-Pushing a tag (for example `v3.17.0`) triggers GitHub Actions (`.github/workflows/build.yml`), which builds `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe`, `koedl.sh`, generates `SHA256SUMS.txt` and, in the `android` job, generates the interface assets, builds the signed APK (`android/gen_assets.py` + Gradle) and attaches it to the same release. The matching section of `CHANGELOG.md` is used as the release notes.
+Pushing a tag (for example `v3.18.0`) triggers GitHub Actions (`.github/workflows/build.yml`), which builds `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe`, `koedl.sh`, generates `SHA256SUMS.txt` and, in the `android` job, generates the interface assets, builds the signed APK (`android/gen_assets.py` + Gradle) and attaches it to the same release. The matching section of `CHANGELOG.md` is used as the release notes. The Android signing key is **not stored in the repository**: the build rebuilds it from the secrets `KOEDL_KEYSTORE_BASE64_A` and `KOEDL_KEYSTORE_BASE64_B` (two halves of the keystore base64) and `KOEDL_KEYSTORE_PASSWORD`, and checks the APK signature before publishing.
 
 ## Technologies
 
