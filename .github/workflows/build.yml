@@ -185,13 +185,13 @@ jobs:
           KOEDL_KEYSTORE_PASSWORD: ${{ secrets.KOEDL_KEYSTORE_PASSWORD }}
         run: gradle assembleRelease --no-daemon --console=plain
 
-      - name: Confere a assinatura da APK (mesma chave da 3.17.0)
+      - name: Confere a assinatura da APK (chave nova da 3.19.0)
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
           "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
           grep -q 'certificate DN: CN=KoeDL' /tmp/certs.txt || { echo 'assinatura fora do padrao KoeDL'; exit 1; }
-          grep -q 'ea455b5bd2a5da60da80b6f733ccae838180281749cf12caf0cace27d053f3c3' /tmp/certs.txt || { echo 'chave diferente da 3.17.0: a atualizacao pelo app vai dar conflito'; exit 1; }
+          grep -q '83e94337172c78bb0d652ff3c4aa461dd6194411652a80ef0b67b735c2900482' /tmp/certs.txt || { echo 'chave diferente da esperada (3.19.0): a atualizacao pelo app vai dar conflito'; exit 1; }
           rm -f "$RUNNER_TEMP/koedl.keystore"
 
       - name: Publica a APK na release

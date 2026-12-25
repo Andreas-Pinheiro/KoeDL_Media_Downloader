@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.KoeDL" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#050722</item>
-        <item name="android:statusBarColor">#050722</item>
-        <item name="android:navigationBarColor">#030411</item>
+    <style name="Theme.KoeDL" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F7F5FA</item>
+        <item name="android:statusBarColor">#F7F5FA</item>
+        <item name="android:navigationBarColor">#F7F5FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

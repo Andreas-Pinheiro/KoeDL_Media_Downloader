@@ -48,7 +48,7 @@ Aplicativo para Windows que baixa vídeo e áudio de qualquer site suportado pel
 1. Abra a página de [**Releases**](https://github.com/Andreas-Pinheiro/KoeDL_Media_Downloader/releases/latest) e baixe o **`KoeDL-android-<versão>.apk`** em *Assets*.
 2. Permitir a instalação desta fonte se o Android pedir e abrir o app. Ele não precisa de PC, conta nem servidor local: o yt-dlp e o FFmpeg ficam dentro do app.
 3. Cole um link (ou compartilhe de outro app), escolha áudio ou vídeo e toque em **Baixar**. Os arquivos ficam na pasta do app (`Android/data/com.koedl.app/files/Download/KoeDL`) e são copiados para `Music/KoeDL` ou `Movies/KoeDL`.
-4. Quando sair uma versão nova, o app mostra um aviso no topo. Toque em **Atualizar agora**: a APK é baixada e o instalador do Android abre. Todas as releases são assinadas com a mesma chave do projeto, então a atualização instala por cima da versão atual.
+4. Quando sair uma versão nova, o app mostra um aviso no topo. Toque em **Atualizar agora**: a APK é baixada e o instalador do Android abre. Da 3.19.0 em diante, todas as releases são assinadas com a mesma chave (nova) do projeto, então a atualização instala por cima da versão atual. **A 3.19.0 usa uma chave de assinatura nova** (a antiga vazou no histórico público do Git): desinstale uma vez a 3.18.0 ou anterior antes de instalar a 3.19.0.
 
 ## Como usar
 
@@ -126,7 +126,7 @@ python build/build.py          # reescreve KoeDL.bat e Media-Downloader.bat
 python build/build.py --check  # falha se o .bat commitado não bate com src/
 ```
 
-Ao enviar uma tag (por exemplo `v3.18.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe` e `koedl.sh`, cria o `SHA256SUMS.txt` e, no job `android`, gera os assets da interface, compila a APK assinada (`android/gen_assets.py` + Gradle) e anexa tudo na mesma release. A seção correspondente do `CHANGELOG.md` vira as notas da release. A chave de assinatura do Android **não fica no repositório**: o build a monta a partir dos secrets `KOEDL_KEYSTORE_BASE64_A` e `KOEDL_KEYSTORE_BASE64_B` (duas metades do base64 do keystore) e `KOEDL_KEYSTORE_PASSWORD`, e confere a assinatura da APK antes de publicar.
+Ao enviar uma tag (por exemplo `v3.19.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe` e `koedl.sh`, cria o `SHA256SUMS.txt` e, no job `android`, gera os assets da interface, compila a APK assinada (`android/gen_assets.py` + Gradle) e anexa tudo na mesma release. A seção correspondente do `CHANGELOG.md` vira as notas da release. A chave de assinatura do Android **não fica no repositório**: o build a monta a partir dos secrets `KOEDL_KEYSTORE_BASE64_A` e `KOEDL_KEYSTORE_BASE64_B` (duas metades do base64 do keystore, chave nova desde a 3.19.0) e `KOEDL_KEYSTORE_PASSWORD`, e confere a assinatura da APK contra o SHA-256 esperado antes de publicar.
 
 ## Tecnologias
 

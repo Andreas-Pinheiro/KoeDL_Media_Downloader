@@ -18,8 +18,8 @@ android {
         applicationId "com.koedl.app"
         minSdk 24
         targetSdk 34
-        versionCode 31800
-        versionName "3.18.0"
+        versionCode 31900
+        versionName "3.19.0"
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a'
         }
@@ -38,8 +38,9 @@ android {
 
     signingConfigs {
         release {
-            // Same project key as 3.17.0, so every release APK installs over the
-            // previous one (the in-app update needs the same signature).
+            // New project key generated for 3.19.0 (the old one leaked into the
+            // public git history). Every release from now on uses this key, so
+            // in-app updates keep installing over the previous version.
             storeFile file(ksFile)
             storePassword ksPass
             keyAlias ksAlias

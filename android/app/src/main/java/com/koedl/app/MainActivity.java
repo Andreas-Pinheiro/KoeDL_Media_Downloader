@@ -5,9 +5,12 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -33,10 +36,34 @@ public class MainActivity extends Activity {
     private Backend backend;
     private String pendingShare = null;
     private boolean pageReady = false;
+    private boolean darkTheme = false;
+
+    /** Follows the phone/tablet dark mode so the app matches the standard system UI. */
+    private void applySystemBars() {
+        try {
+            int bg = darkTheme ? 0xFF131218 : 0xFFF7F5FA;
+            Window w = getWindow();
+            w.setStatusBarColor(bg);
+            w.setNavigationBarColor(bg);
+            int flags = w.getDecorView().getSystemUiVisibility();
+            if (Build.VERSION.SDK_INT >= 23) {
+                if (darkTheme) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                else flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (darkTheme) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                else flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            w.getDecorView().setSystemUiVisibility(flags);
+        } catch (Exception ignored) {
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        darkTheme = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        applySystemBars();
         backend = new Backend(this);
         backend.setQuitAction(this::finish);
         backend.setPickAction(this::pickConvFiles);
@@ -52,8 +79,10 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        s.setTextZoom(100);
-        web.setBackgroundColor(0xFF050722);
+        // Follow the system font size (accessibility setting), within safe limits.
+        int zoom = Math.round(getResources().getConfiguration().fontScale * 100f);
+        s.setTextZoom(Math.max(85, Math.min(140, zoom)));
+        web.setBackgroundColor(darkTheme ? 0xFF131218 : 0xFFF7F5FA);
         web.addJavascriptInterface(new Bridge(backend), "KoeBridge");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -114,6 +143,7 @@ public class MainActivity extends Activity {
                     html = new String(out.toByteArray(), StandardCharsets.UTF_8);
                 }
                 html = html.replace("__TOK__", "android");
+                html = html.replace("<body class=\"android\"", "<body class=\"android " + (darkTheme ? "theme-dark" : "theme-light") + "\"");
                 final String page = html;
                 web.post(() -> web.loadDataWithBaseURL(BASE, page, "text/html", "utf-8", null));
             } catch (Exception e) {
@@ -166,7 +196,7 @@ public class MainActivity extends Activity {
             i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             startActivityForResult(i, REQ_PICK);
         } catch (Exception e) {
-            backend.convPickCancel("Seletor de arquivos indisponivel.");
+            backend.convPickCancel(backend.tr("Seletor de arquivos indisponivel.", "File picker is not available."));
         }
     }
 
