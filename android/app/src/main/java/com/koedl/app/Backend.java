@@ -66,7 +66,7 @@ import kotlin.Unit;
 /** Android port of the KoeDL backend: implements the /api/* routes of the desktop app. */
 public class Backend {
 
-    static final String APPVER = "3.18.0";
+    static final String APPVER = "3.19.0";
 
     static final Map<String, String> MEDIA_EXT = new HashMap<>();
     static {
@@ -185,7 +185,8 @@ public class Backend {
     }
 
     String lang() {
-        return "en".equals(str(readSettings(), "lang", "pt")) ? "en" : "pt";
+        // English is the default on Android.
+        return "pt".equals(str(readSettings(), "lang", "en")) ? "pt" : "en";
     }
 
     String tr(String pt, String en) { return "pt".equals(lang()) ? pt : en; }
@@ -376,8 +377,8 @@ public class Backend {
                     return json("{}");
                 }
                 if (sf.exists()) return json(new String(readAll(sf), StandardCharsets.UTF_8));
-                // First run on Android: start in Portuguese with the Android interface.
-                return json("{\"lang\":\"pt\",\"ui\":\"neon\"}");
+                // First run on Android: start in English with the Android interface.
+                return json("{\"lang\":\"en\",\"ui\":\"neon\"}");
             }
             case "/api/start": {
                 synchronized (lock) {
