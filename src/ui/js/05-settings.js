@@ -7,7 +7,9 @@ async function load(){try{const s=await api('settings');for(const i of IDS){if(!
 if(s.browsers)document.querySelectorAll('.br').forEach(e=>e.checked=s.browsers.indexOf(e.value)>=0);if(s.plurl)$('plurl').value=s.plurl}catch(e){}
 // "Baixar como" sempre abre em audio: a escolha nao fica guardada de uma sessao para outra.
 setRadio('kind','a');
-if($('lookv').value!=='3'){$('theme').value='neon';$('density').value='compact';$('curanim').value='full';$('accent').value='#7c3aed';$('lookv').value='3';save()}
+const isAnd=document.body.classList.contains('android')||/Android/i.test(navigator.userAgent);
+if(isAnd){if($('lookv').value!=='4'){if(!$('theme').value||$('theme').value==='neon')$('theme').value='auto';$('lookv').value='4';save()}}
+else if($('lookv').value!=='3'){$('theme').value='neon';$('density').value='compact';$('curanim').value='full';$('accent').value='#7c3aed';$('lookv').value='3';save()}
 LANG=$('lang').value||'en';if(!D[LANG])LANG='en';$('lang').value=LANG;applyLook();cfgNav();applyLang();updFmt();
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('change',save);if(e.type==='color')e.addEventListener('input',()=>{applyLook();save()})});
 ['theme','fsize','density','corner','curmode','curpx2','curanim'].forEach(i=>$(i).addEventListener('change',applyLook));

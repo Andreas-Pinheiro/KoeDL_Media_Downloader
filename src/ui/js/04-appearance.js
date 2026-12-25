@@ -18,7 +18,7 @@ applyCursor();if($('corner').value==='square')h.setAttribute('data-corner','squa
 const c=$('accent').value||'#7c3aed';h.style.setProperty('--ac',c);
 const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,L=(0.299*r+0.587*g+0.114*b);h.style.setProperty('--acfg',L>150?'#111':'#fff');
 document.querySelectorAll('#sw button[data-c]').forEach(x=>{x.style.background=x.dataset.c;x.classList.toggle('on',x.dataset.c.toLowerCase()===c.toLowerCase())})}
-function resetLook(){$('theme').value='neon';$('fsize').value='m';$('density').value='compact';$('corner').value='round';$('curmode').value='pack';$('curpx2').value='32';$('curanim').value='full';$('accent').value='#7c3aed';applyLook();save()}
+function resetLook(){const isAnd=document.body.classList.contains('android')||/Android/i.test(navigator.userAgent);$('theme').value=isAnd?'auto':'neon';$('fsize').value='m';$('density').value='compact';$('corner').value='round';$('curmode').value='pack';$('curpx2').value='32';$('curanim').value='full';$('accent').value='#7c3aed';applyLook();save()}
 document.querySelectorAll('#sw button[data-c]').forEach(x=>x.addEventListener('click',()=>{$('accent').value=x.dataset.c;applyLook();save()}));
 function radio(n){const e=document.querySelector('input[name='+n+']:checked');return e?e.value:''}
 function setRadio(n,v){document.querySelectorAll('input[name='+n+']').forEach(e=>e.checked=e.value===v)}

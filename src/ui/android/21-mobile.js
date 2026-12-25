@@ -37,8 +37,31 @@
     }
   }
 
+  /* cor da barra de status/navegacao acompanha o tema escolhido em Configuracoes */
+  function syncBars(){
+    try{
+      if(!window.KoeBridge||typeof window.KoeBridge.setTheme!=='function')return;
+      var sel=document.getElementById('theme');var v=sel?sel.value:'auto';
+      var dark=(v==='auto'||!v)?b.classList.contains('theme-dark'):(v!=='light'&&v!=='sakura');
+      window.KoeBridge.setTheme(dark?'dark':'light');
+    }catch(e){}
+  }
+  function themeUi(){
+    var th=document.getElementById('theme');
+    if(!th)return;
+    var ao=th.querySelector('option[value="auto"]');
+    if(ao&&ao.dataset.t!=='th_auto_dev'){
+      ao.dataset.t='th_auto_dev';
+      if(typeof t==='function'&&typeof LANG!=='undefined'){
+        try{var v=t('th_auto_dev');if(v&&v!=='th_auto_dev')ao.textContent=v}catch(e){}
+      }
+    }
+    if(!th.dataset.bound){th.dataset.bound='1';th.addEventListener('change',function(){setTimeout(syncBars,60)})}
+  }
+
   function boot(){
     fix();
+    themeUi();syncBars();setTimeout(function(){themeUi();syncBars()},500);
     try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
     setTimeout(fix,300);setTimeout(fix,1500);
 
