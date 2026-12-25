@@ -74,6 +74,7 @@
   "h_look": "Aparência",
   "theme": "Tema",
   "th_auto": "Automático (segue o Windows)",
+  "th_auto_dev": "Automático (segue o aparelho)",
   "th_light": "Claro",
   "th_dark": "Escuro",
   "th_neon": "Neon",

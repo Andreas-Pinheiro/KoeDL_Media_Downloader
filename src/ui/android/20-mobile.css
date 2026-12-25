@@ -8,15 +8,29 @@ html{font-size:16px!important;-webkit-text-size-adjust:100%;background:#F7F5FA}
 body.android{overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column;
   font-family:Roboto,"Noto Sans","Segoe UI",system-ui,sans-serif;line-height:1.45;overscroll-behavior:none;
   background:var(--bg)!important;color:var(--fg);-webkit-tap-highlight-color:transparent}
-/* paleta Material 3: claro */
-body.android.theme-light{--bg:#F7F5FA;--surf:#FEFBFF;--surf2:#F1ECF4;--surf3:#E6DFEA;--fg:#1B1B1F;--mu:#5B5863;--line:#D5CEDB;--outlinev:#CFC8D5;
+/* paleta Material 3: claro (padrao e tema "Claro" forcado) */
+body.android,body.android.theme-light,html[data-theme="light"] body.android{--bg:#F7F5FA;--surf:#FEFBFF;--surf2:#F1ECF4;--surf3:#E6DFEA;--fg:#1B1B1F;--mu:#5B5863;--line:#D5CEDB;--outlinev:#CFC8D5;
   --card:#FEFBFF;--card2:#F1ECF4;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.06);
   --warn:#FFF4D6;--warnln:#E0B34A;--ok:#146C2E;--bad:#B3261E}
-/* paleta Material 3: escuro */
-body.android.theme-dark{--bg:#131218;--surf:#1C1B20;--surf2:#242329;--surf3:#302E36;--fg:#E8E1E9;--mu:#C3BDC9;--line:#3B3843;--outlinev:#49454F;
+/* paleta Material 3: escuro (segue o aparelho pelo .theme-dark e pelo tema "Escuro") */
+body.android.theme-dark,html[data-theme="dark"] body.android{--bg:#131218;--surf:#1C1B20;--surf2:#242329;--surf3:#302E36;--fg:#E8E1E9;--mu:#C3BDC9;--line:#3B3843;--outlinev:#49454F;
   --card:#1C1B20;--card2:#242329;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.35);
   --warn:#3A2F10;--warnln:#8A6D1C;--ok:#7BD88F;--bad:#FFB4AB}
+/* temas extras de Configuracoes, nas mesmas pecas Material */
+html[data-theme="neon"] body.android{--bg:#0B0D1E;--surf:#141733;--surf2:#1C2042;--surf3:#262B55;--fg:#ECE9FF;--mu:#B3B0D6;--line:#2E335C;--outlinev:#3A4070;
+  --card:#141733;--card2:#1C2042;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.35);
+  --warn:#3A2F10;--warnln:#8A6D1C;--ok:#5EEAD4;--bad:#FFB4AB}
+html[data-theme="midnight"] body.android{--bg:#0F1115;--surf:#171A20;--surf2:#1F232B;--surf3:#2A2F39;--fg:#E9EBF1;--mu:#A3AAB8;--line:#2B303B;--outlinev:#3A404D;
+  --card:#171A20;--card2:#1F232B;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);
+  --warn:#2D2610;--warnln:#8A6D1C;--ok:#7BD88F;--bad:#FFB4AB}
+html[data-theme="sakura"] body.android{--bg:#FFF5F8;--surf:#FFFFFF;--surf2:#FFEAF0;--surf3:#F8D7E2;--fg:#3A1F2B;--mu:#7D5263;--line:#F0C3D3;--outlinev:#E3AEC1;
+  --card:#FFFFFF;--card2:#FFEAF0;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(180,60,100,.10),0 4px 14px rgba(180,60,100,.08);
+  --warn:#FFF4D6;--warnln:#E0B34A;--ok:#146C2E;--bad:#B3261E}
+html[data-theme="forest"] body.android{--bg:#0C1511;--surf:#122019;--surf2:#1A2E24;--surf3:#244034;--fg:#E4F2EA;--mu:#A3C2B2;--line:#27473A;--outlinev:#35604E;
+  --card:#122019;--card2:#1A2E24;--cy:var(--ac);--vi:var(--ac);--shadow:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);
+  --warn:#2B2410;--warnln:#8A6D1C;--ok:#5EEAD4;--bad:#FFB4AB}
 body.android::before,body.android::after{display:none!important}
+body.android [hidden]{display:none!important}
 body.android #side,body.android #tag,body.android footer,body.android #adbar,body.android #curfx{display:none!important}
 
 /* estrutura: cabecalho / area rolavel / rodape fixo no fluxo */
@@ -44,7 +58,7 @@ body.android #qbtn{flex:none;width:44px;min-width:44px;min-height:44px!important
 body.android #qbtn::before{font-size:22px;width:24px;height:24px;margin:0!important;color:var(--mu)!important}
 body.android .sub{flex:none;font-size:12px;line-height:1.35;margin:8px clamp(14px,3vw,24px) 0;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.android #ver{font-weight:600;color:var(--fg)}
-body.android #banner{flex:none;margin:8px clamp(12px,3vw,20px) 0;padding:10px 14px;font-size:14px;border-radius:12px;border:1px solid var(--warnln);background:var(--warn);color:#3A2F10}
+body.android #banner{flex:none;margin:8px clamp(12px,3vw,20px) 0;padding:10px 14px;font-size:14px;border-radius:12px;border:1px solid var(--warnln);background:var(--warn);color:var(--fg)}
 body.android #updb{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px clamp(12px,3vw,20px) 0!important;padding:12px;border-radius:16px;font-size:14px;line-height:1.4;
   border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line))!important;background:color-mix(in srgb,var(--ac) 12%,var(--surf))!important;color:var(--fg)}
 body.android #updb b{color:var(--ac)}

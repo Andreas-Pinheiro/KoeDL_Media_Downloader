@@ -8,9 +8,20 @@ import org.json.JSONObject;
 public class Bridge {
 
     private final Backend backend;
+    private final MainActivity activity;
 
-    public Bridge(Backend backend) {
+    public Bridge(Backend backend, MainActivity activity) {
         this.backend = backend;
+        this.activity = activity;
+    }
+
+    /** Lets the page tell the app which theme it shows, so the system bars match. */
+    @JavascriptInterface
+    public void setTheme(final String mode) {
+        try {
+            if (activity != null) activity.runOnUiThread(() -> activity.applyChosenTheme(mode));
+        } catch (Throwable ignored) {
+        }
     }
 
     @JavascriptInterface

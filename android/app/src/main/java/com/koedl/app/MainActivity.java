@@ -59,6 +59,15 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Called from the page when the user picks a theme in Settings. */
+    void applyChosenTheme(String mode) {
+        boolean dark = "dark".equals(mode);
+        if (dark == darkTheme) return;
+        darkTheme = dark;
+        applySystemBars();
+        if (web != null) web.setBackgroundColor(dark ? 0xFF131218 : 0xFFF7F5FA);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -83,7 +92,7 @@ public class MainActivity extends Activity {
         int zoom = Math.round(getResources().getConfiguration().fontScale * 100f);
         s.setTextZoom(Math.max(85, Math.min(140, zoom)));
         web.setBackgroundColor(darkTheme ? 0xFF131218 : 0xFFF7F5FA);
-        web.addJavascriptInterface(new Bridge(backend), "KoeBridge");
+        web.addJavascriptInterface(new Bridge(backend, this), "KoeBridge");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override

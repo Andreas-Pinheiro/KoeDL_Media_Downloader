@@ -18,8 +18,8 @@ android {
         applicationId "com.koedl.app"
         minSdk 24
         targetSdk 34
-        versionCode 31900
-        versionName "3.19.0"
+        versionCode 32000
+        versionName "3.20.0"
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a'
         }

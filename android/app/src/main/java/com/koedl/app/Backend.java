@@ -66,7 +66,7 @@ import kotlin.Unit;
 /** Android port of the KoeDL backend: implements the /api/* routes of the desktop app. */
 public class Backend {
 
-    static final String APPVER = "3.19.0";
+    static final String APPVER = "3.20.0";
 
     static final Map<String, String> MEDIA_EXT = new HashMap<>();
     static {
