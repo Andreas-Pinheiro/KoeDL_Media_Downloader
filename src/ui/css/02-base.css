@@ -15,7 +15,7 @@ h1{font-size:1.35rem;margin:0;line-height:1.1}.by{font-size:.75rem;color:var(--m
 .card h2{font-size:1rem;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .n{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ac);color:var(--acfg);font-size:.8rem;font-weight:700}
 .mu{color:var(--mu);font-size:.85rem}
-textarea,select,input[type=number],input[type=text]{width:100%;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:9px 10px;font:inherit}
+textarea,select,input[type=number],input[type=text],input:not([type]){width:100%;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:9px 10px;font:inherit}
 textarea{min-height:104px;resize:vertical}
 select{width:100%}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}

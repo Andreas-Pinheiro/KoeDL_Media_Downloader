@@ -119,7 +119,7 @@
   "safe_on": "Ligado",
   "safe_off": "Desligado",
   "safe_tip_t": "Modo cuidadoso",
-  "safe_tip_b": "Ligado: o yt-dlp espera de 2 a 6 segundos entre cada pedido ao site. O download fica mais lento, mas o risco de o site bloquear o seu IP por excesso de pedidos (aquela mensagem de “confirme que você não é um robô”) diminui bastante.",
+  "safe_tip_b": "Ligado: o yt-dlp espera de 1 a 2 segundos entre cada pedido ao site. O download fica um pouco mais lento, mas o risco de o site bloquear o seu IP por excesso de pedidos (aquela mensagem de “confirme que você não é um robô”) diminui bastante.",
   "safe_tip_b2": "Desligado: baixa na velocidade máxima. Em playlist grande ou em vários downloads seguidos, o site pode passar a recusar as faixas por um tempo. As que falharem voltam para a fila e continuam de onde pararam, mas é preciso rodar de novo mais tarde.",
   "safe_tip_ok": "Entendi",
   "alt": "Se um vídeo estiver bloqueado ou removido, procurar uma versão alternativa",
@@ -320,5 +320,6 @@
   "skin_hint": "A troca recarrega a página. A Clássica é a tela de sempre; a Neon é a que tem a personagem na lateral e os painéis numerados.",
   "showads": "Mostrar uma faixa discreta de patrocinador (ajuda a manter o KoeDL gratuito)",
   "ads_lbl": "Patrocinado",
-  "ads_x": "Fechar"
+  "ads_x": "Fechar",
+  "upd_android": "Baixando a atualização… o instalador do Android vai abrir."
 }

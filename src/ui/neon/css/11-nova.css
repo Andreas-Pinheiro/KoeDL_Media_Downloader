@@ -45,7 +45,7 @@ body:not([data-tab=links]) #tag,body:not([data-tab=q]):not([data-tab=links]) #ta
 #s2.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--ac) 90%,#fff),var(--cy) 70%) border-box;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 38%,transparent),inset 0 0 26px color-mix(in srgb,var(--ac) 8%,transparent)}
 .card h2{font-size:1.1rem;font-weight:700;gap:10px;margin-bottom:10px}
 .n{width:1.9rem;height:1.9rem;font-size:1rem;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent),0 0 14px color-mix(in srgb,var(--ac) 80%,transparent)}
-textarea,select,input[type=number],input[type=text]{background:color-mix(in srgb,var(--card2) 55%,#02040f);border:1.5px solid color-mix(in srgb,var(--cy) 28%,var(--line));border-radius:10px}
+textarea,select,input[type=number],input[type=text],input:not([type]){background:color-mix(in srgb,var(--card2) 55%,#02040f);border:1.5px solid color-mix(in srgb,var(--cy) 28%,var(--line));border-radius:10px}
 textarea:focus,select:focus,input:focus{border-color:var(--cy);box-shadow:0 0 0 3px color-mix(in srgb,var(--cy) 22%,transparent);outline:none}
 button{border-radius:10px}
 button.s{background:linear-gradient(180deg,color-mix(in srgb,var(--cy) 9%,var(--card2)),var(--card2));color:var(--fg);border:1.5px solid color-mix(in srgb,var(--cy) 72%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--cy) 20%,transparent);font-weight:600}
@@ -133,7 +133,7 @@ header .lang select{border:1.5px solid var(--cy);background:linear-gradient(180d
 button.big,#go{background:linear-gradient(180deg,#b04dff,#7a22f0 55%,#5a17c9);border:2px solid #7fe6ff;box-shadow:0 0 22px rgba(165,77,255,.85),inset 0 1px 0 rgba(255,255,255,.35)}
 .seg input:checked+span{background:linear-gradient(180deg,#c26bff,#8b2cf5);box-shadow:0 0 18px rgba(165,77,255,.85)}
 .seg{border-color:var(--cy)}
-textarea,select,input[type=number],input[type=text]{border-color:color-mix(in srgb,var(--cy) 45%,var(--line));background:#080b30}
+textarea,select,input[type=number],input[type=text],input:not([type]){border-color:color-mix(in srgb,var(--cy) 45%,var(--line));background:#080b30}
 .tw{border-color:var(--cy);box-shadow:inset 0 0 18px color-mix(in srgb,var(--cy) 10%,transparent);background:#070a2e}
 progress::-webkit-progress-value{background:linear-gradient(90deg,var(--vi),var(--cy))}
 #bar{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--cy),var(--vi) 55%,var(--cy)) border-box;box-shadow:0 0 26px color-mix(in srgb,var(--cy) 45%,transparent)}

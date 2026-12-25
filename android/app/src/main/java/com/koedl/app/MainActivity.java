@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setTextZoom(100);
-        web.setBackgroundColor(0xFF0F0B1A);
+        web.setBackgroundColor(0xFF050722);
         web.addJavascriptInterface(new Bridge(backend), "KoeBridge");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -104,15 +104,9 @@ public class MainActivity extends Activity {
     private void loadUi() {
         new Thread(() -> {
             try {
-                String ui = backend.api("GET", "settings", "");
-                String asset = "index.html";
-                try {
-                    org.json.JSONObject st = new org.json.JSONObject(ui);
-                    if ("neon".equals(st.optString("ui", "").trim())) asset = "index-neon.html";
-                } catch (Exception ignored) {
-                }
+                // Android has a single interface: the KoeDL Neon layout adapted for phones.
                 String html;
-                try (InputStream in = getAssets().open(asset)) {
+                try (InputStream in = getAssets().open("index-android.html")) {
                     ByteArrayOutputStream out = new ByteArrayOutputStream();
                     byte[] b = new byte[65536];
                     int n;
@@ -124,7 +118,7 @@ public class MainActivity extends Activity {
                 web.post(() -> web.loadDataWithBaseURL(BASE, page, "text/html", "utf-8", null));
             } catch (Exception e) {
                 final String msg = "KoeDL: " + e.getMessage();
-                web.post(() -> web.loadDataWithBaseURL(BASE, "<html><body style='background:#0F0B1A;color:#fff;font-family:sans-serif'><p>" + msg + "</p></body></html>", "text/html", "utf-8", null));
+                web.post(() -> web.loadDataWithBaseURL(BASE, "<html><body style='background:#050722;color:#fff;font-family:sans-serif'><p>" + msg + "</p></body></html>", "text/html", "utf-8", null));
             }
         }, "koedl-ui").start();
     }

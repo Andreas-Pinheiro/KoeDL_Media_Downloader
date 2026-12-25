@@ -6,7 +6,7 @@ Aplicativo para Windows que baixa vídeo e áudio de qualquer site suportado pel
 
 [English](README.md)
 
-> **Status:** desenvolvido e testado em Linux (backend em PowerShell 7 com yt-dlp, interface no Chromium). O teste em Windows é limitado: a geração do `.exe`, a leitura de cookies dos navegadores, o encerramento de processos e a criação de atalhos dependem do Windows e podem precisar de ajustes. Se algo falhar, abra uma issue com a mensagem de erro.
+> **Status:** testado em Windows, Linux e Android. O app de Windows/Linux usa o backend em PowerShell com yt-dlp e a interface Neon/Clássica em janela própria; o app Android é autônomo (yt-dlp e FFmpeg embutidos, sem PC e sem servidor local) e usa a mesma interface adaptada para celular. Se algo falhar, abra uma issue com a mensagem de erro.
 
 ## Capturas de tela
 
@@ -39,9 +39,16 @@ Aplicativo para Windows que baixa vídeo e áudio de qualquer site suportado pel
 - **Cookies:** rodízio entre Firefox, Edge, Chrome, Brave, Opera e Vivaldi, e também um arquivo `cookies.txt` ao lado do programa.
 - **Atualizações:** o yt-dlp é atualizado a cada abertura (canal estável ou nightly); ffmpeg e deno são verificados periodicamente. Um download que falhou por extrator desatualizado é repetido após a atualização. Downloads de dependências são repetidos com esperas crescentes e um endereço alternativo.
 - **Atalhos:** os atalhos da Área de Trabalho e do Menu Iniciar são criados na primeira execução. Fixar na barra de tarefas não é automatizado pelo Windows; use o botão direito no atalho > *Fixar na barra de tarefas*.
-- **Atualização do próprio programa:** o programa consulta este repositório ao abrir e instala versões novas dele mesmo (`.bat` e `.exe`; pode ser desligado nas Configurações).
+- **Atualização do próprio programa:** o programa consulta este repositório ao abrir e instala versões novas dele mesmo (`.bat` e `.exe`; pode ser desligado nas Configurações). O app Android consulta a mesma release e se atualiza com a APK anexada a ela.
 - **Idioma:** inglês e português, escolhido no cabeçalho e lembrado.
 - **Geração do `.exe`:** ao abrir o `.bat`, o programa tenta gerar `KoeDL.exe` ao lado, com ícone e menu na bandeja do sistema. Um botão nas Configurações cria os atalhos da Área de Trabalho e do Menu Iniciar.
+
+## Android
+
+1. Abra a página de [**Releases**](https://github.com/Andreas-Pinheiro/KoeDL_Media_Downloader/releases/latest) e baixe o **`KoeDL-android-<versão>.apk`** em *Assets*.
+2. Permitir a instalação desta fonte se o Android pedir e abrir o app. Ele não precisa de PC, conta nem servidor local: o yt-dlp e o FFmpeg ficam dentro do app.
+3. Cole um link (ou compartilhe de outro app), escolha áudio ou vídeo e toque em **Baixar**. Os arquivos ficam na pasta do app (`Android/data/com.koedl.app/files/Download/KoeDL`) e são copiados para `Music/KoeDL` ou `Movies/KoeDL`.
+4. Quando sair uma versão nova, o app mostra um aviso no topo. Toque em **Atualizar agora**: a APK é baixada e o instalador do Android abre. Todas as releases são assinadas com a mesma chave do projeto, então a atualização instala por cima da versão atual.
 
 ## Como usar
 
@@ -76,7 +83,7 @@ Arquivos criados ao lado do programa (versão `.bat`): `bin\` (programas auxilia
 
 ## Conferir o arquivo baixado
 
-Cada release traz um `SHA256SUMS.txt` com o hash SHA-256 de cada arquivo (`KoeDL-Setup.exe`, `KoeDL.exe`, `KoeDL.bat`). Para conferir no PowerShell:
+Cada release traz um `SHA256SUMS.txt` com o hash SHA-256 de cada arquivo de Windows/Linux (`KoeDL-Setup.exe`, `KoeDL.exe`, `KoeDL.bat`, `koedl.sh`) e um `SHA256SUMS-android.txt` com o hash da APK. Para conferir no PowerShell:
 
 ```powershell
 Get-FileHash .\KoeDL-Setup.exe -Algorithm SHA256
@@ -119,7 +126,7 @@ python build/build.py          # reescreve KoeDL.bat e Media-Downloader.bat
 python build/build.py --check  # falha se o .bat commitado não bate com src/
 ```
 
-Ao enviar uma tag (por exemplo `v3.16.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe` e `KoeDL-Setup.exe`, cria o `SHA256SUMS.txt` e publica tudo na release, usando a seção correspondente do `CHANGELOG.md` como notas.
+Ao enviar uma tag (por exemplo `v3.17.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe` e `koedl.sh`, cria o `SHA256SUMS.txt` e, no job `android`, gera os assets da interface, compila a APK assinada (`android/gen_assets.py` + Gradle) e anexa tudo na mesma release. A seção correspondente do `CHANGELOG.md` vira as notas da release.
 
 ## Tecnologias
 
