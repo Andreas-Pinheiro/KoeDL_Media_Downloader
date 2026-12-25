@@ -66,7 +66,7 @@ import kotlin.Unit;
 /** Android port of the KoeDL backend: implements the /api/* routes of the desktop app. */
 public class Backend {
 
-    static final String APPVER = "3.16.1";
+    static final String APPVER = "3.17.0";
 
     static final Map<String, String> MEDIA_EXT = new HashMap<>();
     static {
@@ -112,6 +112,7 @@ public class Backend {
     final List<String> fails = Collections.synchronizedList(new ArrayList<>());
     final List<String> alts = Collections.synchronizedList(new ArrayList<>());
     final List<String> files = Collections.synchronizedList(new ArrayList<>());
+    final java.util.concurrent.ExecutorService exporter = java.util.concurrent.Executors.newSingleThreadExecutor();
 
     private Runnable quitAction;
 
@@ -132,6 +133,7 @@ public class Backend {
         stop = true;
         plStop = true;
         keepOff();
+        try { exporter.shutdown(); } catch (Throwable ignored) { }
         try { YoutubeDL.getInstance().destroyProcessById("koedl"); } catch (Throwable ignored) { }
         try { YoutubeDL.getInstance().destroyProcessById("koedl-pl"); } catch (Throwable ignored) { }
     }
@@ -183,7 +185,7 @@ public class Backend {
     }
 
     String lang() {
-        return "pt".equals(str(readSettings(), "lang", "en")) ? "pt" : "en";
+        return "en".equals(str(readSettings(), "lang", "pt")) ? "en" : "pt";
     }
 
     String tr(String pt, String en) { return "pt".equals(lang()) ? pt : en; }
@@ -374,7 +376,8 @@ public class Backend {
                     return json("{}");
                 }
                 if (sf.exists()) return json(new String(readAll(sf), StandardCharsets.UTF_8));
-                return json("{}");
+                // First run on Android: start in Portuguese with the Android interface.
+                return json("{\"lang\":\"pt\",\"ui\":\"neon\"}");
             }
             case "/api/start": {
                 synchronized (lock) {
@@ -945,8 +948,8 @@ public class Backend {
         req.addOption("--retries", "10");
         req.addOption("--fragment-retries", "10");
         req.addOption("--extractor-retries", "5");
-        int frag = intOf(str(o, "frag", "4"));
-        if (frag < 1 || frag > 16) frag = 4;
+        int frag = intOf(str(o, "frag", "8"));
+        if (frag < 1 || frag > 16) frag = 8;
         req.addOption("--concurrent-fragments", "" + frag);
         req.addOption("--no-mtime");
         req.addOption("--socket-timeout", "30");
@@ -966,8 +969,8 @@ public class Backend {
         req.addOption("-o", jb.template);
         for (String x : jb.extra) req.addOption(x);
         if (bool(o, "safe", true)) {
-            req.addOption("--sleep-interval", "2");
-            req.addOption("--max-sleep-interval", "6");
+            req.addOption("--sleep-interval", "1");
+            req.addOption("--max-sleep-interval", "2");
         }
         String rate = str(o, "rate", "");
         if (rate.matches("^\\d+[KkMm]$")) req.addOption("--limit-rate", rate);
@@ -999,10 +1002,19 @@ public class Backend {
                         files.add(e.getKey());
                         cur = new File(e.getKey()).getName();
                         log("[ok] " + cur);
-                        publish(new File(e.getKey()));
+                        publishAsync(new File(e.getKey()));
                     }
                 }
             }
+        }
+    }
+
+    /** Copies a finished media file into the public Music/Movies folder without blocking the next download. */
+    void publishAsync(final File f) {
+        try {
+            exporter.submit(() -> publish(f));
+        } catch (Throwable e) {
+            publish(f);
         }
     }
 
@@ -1869,44 +1881,58 @@ public class Backend {
         }
     }
 
+    volatile boolean updBusy = false;
+
     String applyUpdate() throws Exception {
         String url = updUrl == null ? "" : updUrl.trim();
         if (url.isEmpty()) {
             return json(new JSONObject().put("error", tr("Nao ha atualizacao pronta. Verifique atualizacoes primeiro.", "No update is ready. Check for updates first.")).toString());
         }
-        try {
-            File dir = new File(ctx.getCacheDir(), "upd");
-            if (!dir.exists()) dir.mkdirs();
-            File apk = new File(dir, "KoeDL-" + updVer + ".apk");
-            if (!apk.isFile() || apk.length() == 0) {
-                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-                c.setConnectTimeout(20000);
-                c.setReadTimeout(60000);
-                c.setInstanceFollowRedirects(true);
-                c.setRequestProperty("User-Agent", "KoeDL");
-                if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
-                File part = new File(apk.getAbsolutePath() + ".part");
-                try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
-                    byte[] b = new byte[65536];
-                    int n;
-                    while ((n = in.read(b)) > 0) out.write(b, 0, n);
+        if (updBusy) return json("{\"ok\":true}");
+        updBusy = true;
+        final String u = url;
+        final String ver = updVer == null || updVer.isEmpty() ? "new" : updVer;
+        // Download runs in the background so the interface does not freeze while the APK arrives.
+        new Thread(() -> {
+            try {
+                File dir = new File(ctx.getCacheDir(), "upd");
+                if (!dir.exists()) dir.mkdirs();
+                File apk = new File(dir, "KoeDL-" + ver + ".apk");
+                if (!apk.isFile() || apk.length() == 0) {
+                    HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(120000);
+                    c.setInstanceFollowRedirects(true);
+                    c.setRequestProperty("User-Agent", "KoeDL");
+                    if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+                    File part = new File(apk.getAbsolutePath() + ".part");
+                    try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
+                        byte[] b = new byte[65536];
+                        int n;
+                        while ((n = in.read(b)) > 0) out.write(b, 0, n);
+                    }
+                    c.disconnect();
+                    if (!part.renameTo(apk)) throw new Exception(tr("falha ao salvar o arquivo", "failed to save the file"));
                 }
-                c.disconnect();
-                if (!part.renameTo(apk)) throw new Exception(tr("falha ao salvar o arquivo", "failed to save the file"));
+                final Uri uri = FileProvider.getUriForFile(ctx, "com.koedl.app.files", apk);
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW);
+                        i.setDataAndType(uri, "application/vnd.android.package-archive");
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        ctx.startActivity(i);
+                    } catch (Throwable e) {
+                        log("[upd] instalador: " + e.getMessage());
+                    }
+                });
+            } catch (Throwable e) {
+                log(tr("Nao consegui baixar a atualizacao: ", "Could not download the update: ") + String.valueOf(e.getMessage()));
+                chk = "err";
+            } finally {
+                updBusy = false;
             }
-            final Uri uri = FileProvider.getUriForFile(ctx, "com.koedl.app.files", apk);
-            new Handler(Looper.getMainLooper()).post(() -> {
-                try {
-                    Intent i = new Intent(Intent.ACTION_VIEW);
-                    i.setDataAndType(uri, "application/vnd.android.package-archive");
-                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    ctx.startActivity(i);
-                } catch (Throwable ignored) { }
-            });
-            return json("{\"ok\":true}");
-        } catch (Throwable e) {
-            return json(new JSONObject().put("error", tr("Nao consegui baixar a atualizacao: ", "Could not download the update: ") + String.valueOf(e.getMessage())).toString());
-        }
+        }, "koedl-apk").start();
+        return json("{\"ok\":true}");
     }
 
     String openfile(JSONObject body) throws Exception {

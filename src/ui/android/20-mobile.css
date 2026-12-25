@@ -1,0 +1,134 @@
+/* ===== KoeDL Android: mesma identidade da interface Neon, adaptada para o celular =====
+   Entra somente no app Android (body.android). O desktop nao carrega este arquivo. */
+html{font-size:15px!important;-webkit-text-size-adjust:100%;background:#04061a}
+body.android{overflow:hidden;height:100vh;height:100dvh;color:#eaf2ff;overscroll-behavior:none;
+ background:radial-gradient(620px 330px at 0% -6%,rgba(150,70,255,.42),transparent 62%),radial-gradient(620px 360px at 100% 2%,rgba(20,200,255,.24),transparent 60%),linear-gradient(180deg,#050722 0%,#04061a 56%,#030411 100%)}
+body.android::before{width:100%;height:110px;opacity:.33}
+body.android::after{display:none}
+body.android #side,body.android #tag,body.android footer,body.android #adbar{display:none!important}
+body.android .wrap{display:flex;flex-direction:column;height:100%;max-width:none;padding:0;position:relative;z-index:1}
+body.android #stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;min-width:0}
+/* cabecalho */
+body.android header{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:nowrap!important;position:sticky;top:0;z-index:20;margin:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:linear-gradient(180deg,rgba(5,7,34,.97),rgba(5,7,34,.86));border-bottom:1px solid rgba(20,200,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.android header .kl{gap:0;flex:none}
+body.android .kl-img{height:36px;width:auto;max-width:140px;display:block;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 10px rgba(20,200,255,.45)) drop-shadow(0 0 14px rgba(150,70,255,.45))}
+body.android header .sp{flex:1 1 0;min-width:0}
+body.android header .lang{flex:none}
+body.android header .lang::before{left:11px;width:16px;height:16px;margin-top:-8px}
+body.android header .lang select{width:auto;min-width:120px;min-height:40px;padding:8px 6px 8px 30px;font-size:13px!important;border-radius:999px;border:1.5px solid var(--cy);background:linear-gradient(180deg,#0b1150,#070b36);box-shadow:0 0 12px rgba(20,200,255,.28)}
+body.android #qbtn{flex:none;width:40px;min-width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
+body.android #qbtn::before{font-size:1rem;width:1.25em;height:1.25em;margin:0}
+body.android .sub{font-size:10.5px;line-height:1.3;margin:5px 14px 2px;color:#8fa0c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.android #banner{margin:8px 12px 0;font-size:.84rem;border-radius:12px}
+body.android #updb{margin:8px 12px 0!important;padding:10px 12px;gap:8px;border-radius:14px;font-size:.86rem;flex-wrap:wrap;line-height:1.35}
+body.android #updb .grow{display:none}
+body.android #updb #updt{flex:1 1 calc(100% - 26px)}
+body.android #updb button{flex:1 1 120px;min-height:42px;font-size:.86rem}
+/* area de rolagem */
+body.android #main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px calc(214px + env(safe-area-inset-bottom)) 12px;scrollbar-width:none}
+body.android #main::-webkit-scrollbar{display:none}
+body.android #main>#p_links.on{display:flex;flex-direction:column;gap:12px}
+body.android #colL,body.android #colR{gap:12px;min-width:0}
+body.android #main>.pane.on{flex:none}
+/* cartoes com a borda neon do KoeDL */
+body.android .card{padding:14px;border-width:2px;border-radius:18px;margin:0;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#22d8ff,#4d9bff 55%,#22d8ff) border-box;box-shadow:0 0 0 1px rgba(34,216,255,.2),0 0 18px rgba(34,216,255,.34),inset 0 0 24px rgba(34,216,255,.09)}
+body.android #s2.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#b45cff,#e14cff 40%,#22d8ff) border-box;box-shadow:0 0 0 1px rgba(180,92,255,.26),0 0 18px rgba(180,92,255,.36),inset 0 0 24px rgba(180,92,255,.10)}
+body.android .card h2{font-size:1.04rem;margin:0 0 10px;gap:9px}
+body.android .n{width:1.75rem;height:1.75rem;font-size:.88rem;flex:none}
+/* campos e botoes para toque */
+body.android .row{gap:10px;align-items:flex-end}
+body.android .row>*{min-width:0}
+body.android .row>.fld{flex:1 1 calc(50% - 5px);min-width:calc(50% - 5px)}
+body.android .row>.nf{flex:none}
+body.android .row>span,body.android .row>.grow{flex:0 1 auto}
+body.android .fld>span{font-size:.78rem;margin-bottom:4px;color:#cfe0ff}
+body.android textarea,body.android select,body.android input[type=text],body.android input[type=number],body.android input:not([type]){font-size:16px;min-height:46px;padding:10px 12px;border-radius:12px}
+body.android textarea{min-height:120px;resize:none}
+body.android button{min-height:44px;padding:10px 16px;border-radius:12px;font-size:.92rem}
+body.android button.s{min-height:44px}
+body.android button.big{min-height:50px;padding:12px 20px;font-size:1rem;border-radius:14px}
+body.android .seg span{padding:10px 16px;font-size:.9rem;min-height:44px;display:flex;align-items:center;justify-content:center}
+body.android #kindbox .seg{display:flex;width:100%}
+body.android #kindbox .seg label{flex:1}
+body.android label.chk{align-items:center;margin:9px 0;gap:10px;font-size:.92rem;min-height:34px}
+body.android label.chk input{width:20px;height:20px;margin:0;flex:none;accent-color:#a54dff}
+body.android summary{min-height:40px;display:flex;align-items:center;font-size:.92rem;padding:6px 0}
+body.android .saveto .strow>span{min-width:52px}
+/* campo de link */
+body.android #lk{min-height:0!important}
+body.android .tarea{min-height:120px}
+body.android #lk textarea{padding:14px 14px 14px 46px;background-position:12px 14px!important;background-size:22px!important;font-size:16px}
+body.android #pastebtn{width:42px;height:42px;min-height:42px;right:8px;top:8px;padding:0;border-radius:12px}
+/* tabela de faixas */
+body.android #colR>.card{min-height:0;max-height:none}
+body.android #colR .tw{flex:0 0 auto;height:auto;max-height:44vh;overflow:auto}
+body.android th,body.android td{padding:7px 6px;font-size:.82rem}
+body.android th{font-size:.72rem;white-space:nowrap}
+body.android td select{font-size:13px;min-height:34px;padding:4px 6px}
+body.android .tw input[type=checkbox]{width:18px;height:18px}
+body.android #empty .zimg{width:min(240px,60%)}
+/* abas: barra de navegacao inferior */
+body.android .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:2px;margin:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(20,200,255,.28);border-radius:0;background:linear-gradient(180deg,rgba(8,11,48,.95),rgba(3,5,22,.99));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+body.android .tabs button{flex:1 1 0;min-width:0!important;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;min-height:54px;margin:0;padding:4px 2px!important;border:0!important;border-radius:14px;background:transparent!important;box-shadow:none!important;color:#8ea6e0!important;font-size:10px!important;font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+body.android .tabs button::before{flex:none;width:22px;height:22px;margin:0!important;font-size:0;background:currentColor!important}
+body.android .tabs button.on{color:#fff!important;background:linear-gradient(180deg,rgba(165,77,255,.34),rgba(20,200,255,.14))!important;box-shadow:inset 0 0 0 1px rgba(20,200,255,.55),0 0 14px rgba(20,200,255,.28)!important}
+body.android .tabs button.ic-heart::before{color:#e879f9}
+body.android .tabs button.ic-gear::before{color:#c084fc}
+body.android .tabs button.ic-refresh::before{color:#a78bfa}
+body.android .tabs button.ic-list::before{color:#7aa8ff}
+body.android .tabs button.ic-folder::before{color:#5eead4}
+body.android .tabs button.on::before{color:#7fe6ff!important}
+body.android .tabs #qn{position:absolute;top:3px;left:calc(50% + 6px);margin:0;font-style:normal;font-size:9px;min-width:16px;height:16px;line-height:16px;text-align:center;border-radius:99px;background:#a54dff;color:#fff;padding:0 4px;box-shadow:0 0 8px rgba(165,77,255,.8)}
+body.android .tabs #qn:empty{display:none}
+/* barra de status acima das abas */
+body.android #bar{position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:35;margin:0;padding:8px 10px;border-width:2px;border-radius:16px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--cy),var(--vi) 55%,var(--cy)) border-box;box-shadow:0 0 22px rgba(20,200,255,.35),0 8px 24px rgba(0,0,0,.5)}
+body.android #bar .in{gap:6px;flex-wrap:wrap;align-items:center}
+body.android #bar .st{flex:1 1 100%;min-width:0;padding:6px 10px;border-radius:12px;gap:4px}
+body.android #bar .st b{font-size:.88rem}
+body.android #cur{font-size:.72rem}
+body.android #bar .chips{display:none}
+body.android #bar button{min-height:40px;padding:8px 10px;font-size:.86rem;border-radius:12px}
+body.android #bar #go,body.android #bar #gop{flex:1 1 auto;padding:9px 10px!important;font-size:.92rem!important}
+body.android #bar #stopb,body.android #bar .k-open{flex:none;width:44px;min-width:44px;padding:0!important;font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
+body.android #bar #stopb::before,body.android #bar .k-open::before{margin:0;width:1.25em;height:1.25em;font-size:1rem}
+body.android #stopb::before{color:#fb7185}
+body.android #bar #go::before{margin-right:.35em}
+/* configuracoes */
+body.android #main>#p_cfg.on{display:flex;flex-direction:column;gap:12px;flex:none}
+body.android #cfgnav{position:sticky;top:-1px;z-index:6;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 0 8px;margin:0 -2px;background:linear-gradient(180deg,#050722 72%,rgba(5,7,34,0));scrollbar-width:none}
+body.android #cfgnav::-webkit-scrollbar{display:none}
+body.android #cfgnav button{flex:none;white-space:nowrap;min-height:42px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(20,200,255,.34);background:rgba(10,16,64,.75);box-shadow:none!important;text-align:center;color:#cfe0ff}
+body.android #cfgnav button.on{background:linear-gradient(180deg,#5b2bd6,#2a1a8a)!important;color:#fff;border-color:#7fe6ff}
+body.android #cfgbody>.card{display:none;margin:0}
+body.android #cfgbody>.card.on{display:block}
+body.android #card_skin{display:none!important}
+/* fila, biblioteca e apoio */
+body.android #qcol{gap:12px}
+body.android .lst{max-height:none;overflow:visible;gap:8px}
+body.android .qi{padding:10px;border-radius:12px}
+body.android .qi .qa button{min-height:36px;min-width:38px;padding:6px 8px}
+body.android #mq{display:none}
+body.android #lib{gap:12px;margin-top:0}
+body.android #lstage{padding:12px}
+body.android #lscreen{aspect-ratio:16/10}
+body.android #lbar{gap:8px}
+body.android #lbar #lq{flex:1 1 100%;min-width:0}
+body.android #lseg{flex:1 1 auto}
+body.android #lseg button{padding:8px 10px!important;font-size:.82rem}
+body.android #lsec{flex-wrap:wrap;gap:8px}
+body.android #lvol{flex:1 1 90px;width:auto;min-width:70px}
+body.android #lctl .ib{width:46px!important;height:46px!important}
+body.android #lctl .ib.big{width:62px!important;height:62px!important}
+body.android #lfold{margin-top:8px}
+body.android .sup{grid-template-columns:1fr!important;gap:14px}
+body.android .sup-art{height:190px}
+body.android .sup-body h2{font-size:1.25rem}
+body.android .sup-tiles{grid-template-columns:1fr!important}
+body.android .sup-pix{flex-wrap:wrap}
+/* detalhes / log */
+body.android #dt{margin:12px 0 0!important;padding:10px 12px}
+body.android #dt pre{height:auto;max-height:160px}
+/* avisos fixos (fila salva / contagem) */
+body.android #rs,body.android #cd{top:calc(env(safe-area-inset-top) + 56px);font-size:.84rem;z-index:60}
+body.android #rs button,body.android #cd button{min-height:38px}
+body.android a{color:#7fe6ff}

@@ -1,6 +1,6 @@
 {
   "name": "KoeDL",
-  "version": "3.16.1",
+  "version": "3.17.0",
   "outputs": {
     "main": "KoeDL.bat",
     "legacy": "Media-Downloader.bat"

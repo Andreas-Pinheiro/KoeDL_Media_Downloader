@@ -22,10 +22,10 @@ $worker={ param($S,$lib,$o,$dl,$arc)
   $FL=New-Object Collections.ArrayList
   function FolderFor($plTitle){ switch("$($o.plmode)"){ 'none'{ return '' } 'new'{ return (Sanit $plTitle)+" [$stamp]/" } default{ return (Sanit $plTitle)+'/' } } }
   $useArc=("$($o.plmode)" -ne 'new')
-  $fr=IntOf $o.frag; if($fr -lt 1 -or $fr -gt 16){ $fr=4 }
+  $fr=IntOf $o.frag; if($fr -lt 1 -or $fr -gt 16){ $fr=8 }
   $base=@('--ignore-errors','--no-colors','--newline','--windows-filenames','--trim-filenames','120','--retries','10','--fragment-retries','10','--extractor-retries','5','--concurrent-fragments',"$fr",'--no-mtime','--socket-timeout','30',
    '--progress-template','download:YTLP|%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s','--exec','echo YTLOK:{}','-P',$dl)
-  if($o.safe){ $base+=@('--sleep-interval','2','--max-sleep-interval','6') }
+  if($o.safe){ $base+=@('--sleep-interval','1','--max-sleep-interval','2') }
   if("$($o.rate)" -match '^\d+[KkMm]$'){ $base+=@('--limit-rate',"$($o.rate)") }
   if($S.rc){ $base+=@('--remote-components','ejs:github') }
   if($S.jsr -and -not(Get-Command deno -ea 0) -and (Get-Command node -ea 0)){ $base+=@('--js-runtimes','node') }

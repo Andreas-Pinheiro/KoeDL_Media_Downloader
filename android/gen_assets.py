@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the Android assets from src/ui and copy the icon.
+"""Generate the Android interface page from src/ui and copy the icon.
 
-The page is assembled with the same marker logic as build/build.py, so the
-Android app shows the same interface as the desktop app.
+The Android page is the same Neon interface as the desktop app, built with the
+same marker logic as build/build.py, plus the Android layer in src/ui/android
+(mobile layout: bottom tabs, touch controls, safe areas). Nothing is duplicated
+in the repository: the generated page is written to assets/ before the build.
 
 Usage: python3 android/gen_assets.py
 """
@@ -35,6 +37,8 @@ BRIDGE = '''<script>(function(){
   };
 })();</script>'''
 
+VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#050722">'
+
 
 def load_build_module():
     spec = importlib.util.spec_from_file_location("koedl_build", os.path.join(ROOT, "build", "build.py"))
@@ -48,13 +52,34 @@ def main():
     with open(os.path.join(ROOT, "build", "manifest.json"), "rb") as handle:
         version = str(json.loads(handle.read().decode("utf-8"))["version"])
 
+    # CSS and JS are kept in separate files inside src/ui/android.
+    css = "\n".join(
+        build.read_text("src/ui/android/" + name)
+        for name in sorted(os.listdir(os.path.join(ROOT, "src", "ui", "android")))
+        if name.endswith(".css")
+    )
+    js = "\n".join(
+        build.read_text("src/ui/android/" + name)
+        for name in sorted(os.listdir(os.path.join(ROOT, "src", "ui", "android")))
+        if name.endswith(".js")
+    )
+
+    html = build.expand(build.read_text("src/ui/index-neon.html"), version, origin="src/ui/index-neon.html")
+    html = html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', VIEWPORT, 1)
+    html = html.replace("<head>", "<head>" + BRIDGE, 1)
+    html = html.replace("<body data-tab=\"links\" data-ui=\"neon\">", "<body class=\"android\" data-tab=\"links\" data-ui=\"neon\">", 1)
+    html = html.replace("</head>", "<style>\n" + css + "\n</style></head>", 1)
+    html = html.replace("</body>", "<script>\n" + js + "\n</script></body>", 1)
+
     os.makedirs(ASSETS, exist_ok=True)
-    for src, dst in (("src/ui/index.html", "index.html"), ("src/ui/index-neon.html", "index-neon.html")):
-        html = build.expand(build.read_text(src), version, origin=src)
-        html = html.replace("<head>", "<head>" + BRIDGE, 1)
-        with open(os.path.join(ASSETS, dst), "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(html)
-        print("wrote    assets/%s (%d bytes)" % (dst, len(html.encode("utf-8"))))
+    # Drop old generated pages (Classic / Neon without the Android layer).
+    for stale in ("index.html", "index-neon.html"):
+        path = os.path.join(ASSETS, stale)
+        if os.path.exists(path):
+            os.remove(path)
+    with open(os.path.join(ASSETS, "index-android.html"), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(html)
+    print("wrote    assets/index-android.html (%d bytes)" % len(html.encode("utf-8")))
 
     icon_dst = os.path.join(RES, "mipmap-xxxhdpi")
     os.makedirs(icon_dst, exist_ok=True)
