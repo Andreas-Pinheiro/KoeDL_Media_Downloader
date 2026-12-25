@@ -165,9 +165,34 @@ jobs:
       - name: Gera os assets da interface
         run: python3 android/gen_assets.py
 
+      - name: Prepara a chave de assinatura (secrets do repositorio)
+        env:
+          KS_A: ${{ secrets.KOEDL_KEYSTORE_BASE64_A }}
+          KS_B: ${{ secrets.KOEDL_KEYSTORE_BASE64_B }}
+        run: |
+          if [ -z "$KS_A" ] || [ -z "$KS_B" ]; then
+            echo "Faltam os secrets KOEDL_KEYSTORE_BASE64_A e KOEDL_KEYSTORE_BASE64_B (chave de assinatura em base64)."
+            exit 1
+          fi
+          umask 077
+          printf '%s%s' "$KS_A" "$KS_B" | base64 -d > "$RUNNER_TEMP/koedl.keystore"
+          test -s "$RUNNER_TEMP/koedl.keystore"
+
       - name: Compila a APK assinada
         working-directory: android
+        env:
+          KOEDL_KEYSTORE_FILE: ${{ runner.temp }}/koedl.keystore
+          KOEDL_KEYSTORE_PASSWORD: ${{ secrets.KOEDL_KEYSTORE_PASSWORD }}
         run: gradle assembleRelease --no-daemon --console=plain
+
+      - name: Confere a assinatura da APK (mesma chave da 3.17.0)
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
+          grep -q 'certificate DN: CN=KoeDL' /tmp/certs.txt || { echo 'assinatura fora do padrao KoeDL'; exit 1; }
+          grep -q 'ea455b5bd2a5da60da80b6f733ccae838180281749cf12caf0cace27d053f3c3' /tmp/certs.txt || { echo 'chave diferente da 3.17.0: a atualizacao pelo app vai dar conflito'; exit 1; }
+          rm -f "$RUNNER_TEMP/koedl.keystore"
 
       - name: Publica a APK na release
         run: |

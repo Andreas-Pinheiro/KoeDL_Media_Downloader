@@ -126,7 +126,7 @@ python build/build.py          # reescreve KoeDL.bat e Media-Downloader.bat
 python build/build.py --check  # falha se o .bat commitado não bate com src/
 ```
 
-Ao enviar uma tag (por exemplo `v3.17.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe` e `koedl.sh`, cria o `SHA256SUMS.txt` e, no job `android`, gera os assets da interface, compila a APK assinada (`android/gen_assets.py` + Gradle) e anexa tudo na mesma release. A seção correspondente do `CHANGELOG.md` vira as notas da release.
+Ao enviar uma tag (por exemplo `v3.18.0`), o GitHub Actions (`.github/workflows/build.yml`) gera `KoeDL.bat`, `KoeDL.exe`, `KoeDL-Setup.exe` e `koedl.sh`, cria o `SHA256SUMS.txt` e, no job `android`, gera os assets da interface, compila a APK assinada (`android/gen_assets.py` + Gradle) e anexa tudo na mesma release. A seção correspondente do `CHANGELOG.md` vira as notas da release. A chave de assinatura do Android **não fica no repositório**: o build a monta a partir dos secrets `KOEDL_KEYSTORE_BASE64_A` e `KOEDL_KEYSTORE_BASE64_B` (duas metades do base64 do keystore) e `KOEDL_KEYSTORE_PASSWORD`, e confere a assinatura da APK antes de publicar.
 
 ## Tecnologias
 

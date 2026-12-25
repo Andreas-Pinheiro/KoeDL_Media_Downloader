@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+// A chave de assinatura NAO fica no repositorio. No CI ela vem dos secrets
+// KOEDL_KEYSTORE_BASE64_A/B (base64, em duas partes) e KOEDL_KEYSTORE_PASSWORD;
+// localmente, use variaveis de ambiente ou android/local.properties.
+def ksFile = System.getenv('KOEDL_KEYSTORE_FILE') ?: findProperty('KOEDL_KEYSTORE_FILE') ?: 'koedl.keystore'
+def ksPass = System.getenv('KOEDL_KEYSTORE_PASSWORD') ?: findProperty('KOEDL_KEYSTORE_PASSWORD') ?: ''
+def ksAlias = System.getenv('KOEDL_KEY_ALIAS') ?: findProperty('KOEDL_KEY_ALIAS') ?: 'koedl'
+def ksKeyPass = System.getenv('KOEDL_KEY_PASSWORD') ?: findProperty('KOEDL_KEY_PASSWORD') ?: ksPass
+
 android {
     namespace 'com.koedl.app'
     compileSdk 34
@@ -10,8 +18,8 @@ android {
         applicationId "com.koedl.app"
         minSdk 24
         targetSdk 34
-        versionCode 31700
-        versionName "3.17.0"
+        versionCode 31800
+        versionName "3.18.0"
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a'
         }
@@ -30,12 +38,12 @@ android {
 
     signingConfigs {
         release {
-            // Fixed key so every release APK can be installed over the previous one
-            // (the in-app update needs the same signature).
-            storeFile rootProject.file('koedl.keystore')
-            storePassword 'koedl-android'
-            keyAlias 'koedl'
-            keyPassword 'koedl-android'
+            // Same project key as 3.17.0, so every release APK installs over the
+            // previous one (the in-app update needs the same signature).
+            storeFile file(ksFile)
+            storePassword ksPass
+            keyAlias ksAlias
+            keyPassword ksKeyPass
         }
     }
 
